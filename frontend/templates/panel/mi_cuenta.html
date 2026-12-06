@@ -1,0 +1,9 @@
+{% extends "base_panel.html" %}
+{% block contenido %}
+<div class="panel">
+  <div class="panel-head"><h3>TU CUENTA</h3></div>
+  <p><strong>Nombre:</strong> {{ usuario.nombre }}</p>
+  <p><strong>Correo:</strong> {{ usuario.email }}</p>
+  <p><strong>Rol:</strong> {{ usuario.rol_label }}</p>
+</div>
+{% endblock %}

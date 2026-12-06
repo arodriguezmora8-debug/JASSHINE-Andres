@@ -1,0 +1,25 @@
+{% extends "base_auth.html" %}
+{% from "_macros.html" import csrf, flashes %}
+{% set css = "recuperar.css" %}
+{% block titulo %}Recuperar contraseña{% endblock %}
+
+{% block form %}
+<div class="form-card">
+  <h2>¿Olvidaste la contraseña?</h2>
+  <p class="form-sub">Te enviaremos un enlace seguro para crear una nueva contraseña.</p>
+  {{ flashes() }}
+  <form method="post" action="{{ url_for('auth.recuperar') }}" data-auth-action="recuperar" data-api-url="{{ url_for('auth.api_recuperar') }}">
+    {{ csrf() }}
+    <label for="email">Correo electrónico</label>
+    <div class="input-wrap">
+      <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" autocomplete="email" required>
+      {{ ICONS['mail'] }}
+    </div>
+    <button type="submit" class="btn btn-primary btn-block">Enviar instrucciones</button>
+  </form>
+  <p id="auth-message" class="flash info" role="status" hidden></p>
+  <div class="signup-note"><a href="{{ url_for('auth.login') }}">← Volver a iniciar sesión</a></div>
+</div>
+{% endblock %}
+
+{% block scripts %}<script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>{% endblock %}
