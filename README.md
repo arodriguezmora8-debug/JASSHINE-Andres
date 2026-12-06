@@ -45,3 +45,5 @@ En el login se debe elegir el rol antes de ingresar.
 
 ![Autenticación](DIAGRAMAS_MVC/AUTENTICACION.jpg)
 ![Facturación](DIAGRAMAS_MVC/FACTURACION.jpg)
+![Inicio](DIAGRAMAS_MVC/INICIO.jpg)
+![Gestión de usuarios](DIAGRAMAS_MVC/USUARIOS.jpg)
